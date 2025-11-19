@@ -1,58 +1,21 @@
 Zero of Functions (ZOF) Solver - Web GUI Deployment Information
-================================================================
+
 
 Student Information:
--------------------
-Name: [YOUR NAME HERE]
-Matric Number: [YOUR MATRIC NUMBER HERE]
+
+Name: OGAH VICTOR ITODO
+Matric Number: 22CG031902
 
 Deployment Information:
------------------------
-Platform Used: [Choose one: Render.com, PythonAnywhere.com, Streamlit Cloud, or other]
-Live URL of Hosted Application: [PASTE YOUR LIVE URL HERE]
 
-Example: https://zof-solver.onrender.com/
+Platform Used: Render
+Live URL of Hosted Application: 
+
 
 GitHub Repository Information:
-------------------------------
-GitHub Repository Link: [PASTE YOUR GITHUB REPO LINK HERE]
 
-Example: https://github.com/your-username/ZOF_Project
+GitHub Repository Link: https://github.com/vickiogah-ux/CSC431_PROJECT_1
 
-Deployment Instructions:
-------------------------
 
-For Render.com:
-1. Push your project to GitHub
-2. Go to https://render.com and sign up
-3. Create a new Web Service
-4. Connect your GitHub repository
-5. Set Build Command: pip install -r requirements.txt
-6. Set Start Command: gunicorn app:app
-7. Add Flask to requirements.txt if not present
-8. Deploy
 
-For PythonAnywhere.com:
-1. Sign up at https://www.pythonanywhere.com/
-2. Upload your project files
-3. Create a new web app with Flask
-4. Configure it to use your app.py file
-5. Install dependencies from requirements.txt
-6. Reload your web app
 
-For Streamlit Cloud:
-1. Push your project to GitHub
-2. Go to https://streamlit.io/cloud
-3. Sign in with GitHub
-4. Create new app and select your repository
-5. Specify the Python script to run
-6. Deploy
-
-Additional Notes:
------------------
-- Make sure all dependencies in requirements.txt are installed before deployment
-- Test your application locally before deploying to ensure all methods work correctly
-- Update this file with your actual information before final submission
-- Keep your GitHub repository private if containing sensitive information
-
-Last Updated: 2025-11-19
