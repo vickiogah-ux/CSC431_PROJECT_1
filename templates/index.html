@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zero of Functions (ZOF) Solver - Web GUI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Zero of Functions (ZOF) Solver</h1>
+            <p class="subtitle">Find roots of nonlinear equations using numerical methods</p>
+        </header>
+
+        <main>
+            <div class="content-wrapper">
+                <!-- Left Column: Input Form -->
+                <div class="form-section">
+                    <h2>Solver Configuration</h2>
+                    <form id="solverForm">
+                        <!-- Method Selection -->
+                        <div class="form-group">
+                            <label for="method">Select Numerical Method:</label>
+                            <select id="method" name="method" required onchange="updateInputFields()">
+                                <option value="">-- Choose a Method --</option>
+                                <option value="bisection">1. Bisection Method</option>
+                                <option value="regula_falsi">2. Regula Falsi (False Position) Method</option>
+                                <option value="secant">3. Secant Method</option>
+                                <option value="newton_raphson">4. Newton-Raphson Method</option>
+                                <option value="fixed_point">5. Fixed Point Iteration Method</option>
+                                <option value="modified_secant">6. Modified Secant Method</option>
+                            </select>
+                        </div>
+
+                        <!-- Function Input -->
+                        <div class="form-group">
+                            <label for="function">Function f(x):</label>
+                            <input type="text" id="function" name="function" placeholder="e.g., x**3 - 2*x - 5" required>
+                            <small>Use 'x' as variable, 'math.' prefix for math functions (e.g., math.sin(x))</small>
+                        </div>
+
+                        <!-- Method-specific inputs -->
+                        <div id="bisection-inputs" class="method-inputs" style="display: none;">
+                            <div class="form-group">
+                                <label for="a">Left Endpoint (a):</label>
+                                <input type="number" id="a" name="a" step="any" placeholder="e.g., 0">
+                            </div>
+                            <div class="form-group">
+                                <label for="b">Right Endpoint (b):</label>
+                                <input type="number" id="b" name="b" step="any" placeholder="e.g., 5">
+                            </div>
+                        </div>
+
+                        <div id="regula-inputs" class="method-inputs" style="display: none;">
+                            <div class="form-group">
+                                <label for="a_rf">Left Endpoint (a):</label>
+                                <input type="number" id="a_rf" name="a_rf" step="any" placeholder="e.g., 0">
+                            </div>
+                            <div class="form-group">
+                                <label for="b_rf">Right Endpoint (b):</label>
+                                <input type="number" id="b_rf" name="b_rf" step="any" placeholder="e.g., 5">
+                            </div>
+                        </div>
+
+                        <div id="secant-inputs" class="method-inputs" style="display: none;">
+                            <div class="form-group">
+                                <label for="x0_sec">First Initial Guess (x₀):</label>
+                                <input type="number" id="x0_sec" name="x0_sec" step="any" placeholder="e.g., 0">
+                            </div>
+                            <div class="form-group">
+                                <label for="x1_sec">Second Initial Guess (x₁):</label>
+                                <input type="number" id="x1_sec" name="x1_sec" step="any" placeholder="e.g., 1">
+                            </div>
+                        </div>
+
+                        <div id="newton-inputs" class="method-inputs" style="display: none;">
+                            <div class="form-group">
+                                <label for="derivative">Derivative f'(x):</label>
+                                <input type="text" id="derivative" name="derivative" placeholder="e.g., 3*x**2 - 2">
+                                <small>Use 'x' as variable</small>
+                            </div>
+                            <div class="form-group">
+                                <label for="x0_nr">Initial Guess (x₀):</label>
+                                <input type="number" id="x0_nr" name="x0_nr" step="any" placeholder="e.g., 2">
+                            </div>
+                        </div>
+
+                        <div id="fixed-inputs" class="method-inputs" style="display: none;">
+                            <div class="form-group">
+                                <label for="g_function">Iteration Function g(x):</label>
+                                <input type="text" id="g_function" name="g_function" placeholder="e.g., (x**3 - 5) / 2">
+                                <small>Use 'x' as variable</small>
+                            </div>
+                            <div class="form-group">
+                                <label for="x0_fp">Initial Guess (x₀):</label>
+                                <input type="number" id="x0_fp" name="x0_fp" step="any" placeholder="e.g., 1">
+                            </div>
+                        </div>
+
+                        <div id="modified-inputs" class="method-inputs" style="display: none;">
+                            <div class="form-group">
+                                <label for="x0_ms">Initial Guess (x₀):</label>
+                                <input type="number" id="x0_ms" name="x0_ms" step="any" placeholder="e.g., 2">
+                            </div>
+                            <div class="form-group">
+                                <label for="delta">Perturbation Factor (δ):</label>
+                                <input type="number" id="delta" name="delta" step="any" value="1e-6" placeholder="1e-6">
+                                <small>Default: 1e-6</small>
+                            </div>
+                        </div>
+
+                        <!-- Common Parameters -->
+                        <div class="form-group">
+                            <label for="tolerance">Tolerance (ε):</label>
+                            <input type="number" id="tolerance" name="tolerance" step="any" value="1e-6" placeholder="1e-6">
+                            <small>Default: 1e-6</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="max_iterations">Maximum Iterations:</label>
+                            <input type="number" id="max_iterations" name="max_iterations" value="100" min="1" placeholder="100">
+                            <small>Default: 100</small>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="btn-solve">Solve</button>
+                    </form>
+                </div>
+
+                <!-- Right Column: Results -->
+                <div class="results-section">
+                    <h2>Solution Results</h2>
+                    <div id="results-container">
+                        <div class="placeholder">
+                            <p>Results will appear here after solving</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 CSC 431 - Project 1 | Zero of Functions Solver</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
